@@ -7,12 +7,13 @@
     "dev": "PORT=3001 next dev",
     "start": "next start",
     "type-check": "tsc --noEmit",
-    "lint": "npx @biomejs/biome lint --write ./src",
+    "lint": "npx @biomejs/biome lint ./src",
     "format": "npx @biomejs/biome format --write ./src",
     "check": "tsc --noEmit",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
-    "security:report": "trivy fs --scanners vuln,secret,config --format html --output security-report.html ."
+    "security:report": "trivy fs --scanners vuln,secret,config --format html --output security-report.html .",
+    "lint:fix": "npx @biomejs/biome lint --write ./src"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.95",

@@ -9,9 +9,9 @@
   },
   "scripts": {
     "build": "tsc",
-    "lint": "npx @biomejs/biome lint --write ./src",
+    "lint": "npx @biomejs/biome lint ./src",
     "type-check": "tsc --noEmit",
-    "prepare": "npm run build"
+    "lint:fix": "npx @biomejs/biome lint --write ./src"
   },
   "dependencies": {
     "ai": "^7.0.139",

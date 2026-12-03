@@ -5,8 +5,9 @@
   "types": "dist/index.d.ts",
   "scripts": {
     "build": "tsc",
-    "lint": "npx @biomejs/biome lint --write ./src",
-    "type-check": "tsc --noEmit"
+    "lint": "npx @biomejs/biome lint ./src",
+    "type-check": "tsc --noEmit",
+    "lint:fix": "npx @biomejs/biome lint --write ./src"
   },
   "dependencies": {
     "@smartekai/db": "*",

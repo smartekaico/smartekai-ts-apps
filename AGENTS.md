@@ -12,7 +12,11 @@ Standard scripts are in the root `package.json` (`dev:cars` / `dev:legal` /
 ```
 test:       none — no test suite exists in this repo yet
 gate:       ./scripts/gate.sh
+lint:fix:   npm run lint:fix   (lint itself only reports; it never rewrites files)
 ```
+
+`type-check` and `build` build the `packages/*` they depend on first, so a fresh
+clone needs no manual build step. `packages/*/dist/` is gitignored build output.
 
 Per-app extras: `apps/legal-os` also has `db:push` / `db:studio` (Drizzle) and
 `security:report` (Trivy scan). `packages/db` has `db:generate` / `db:push`.
@@ -23,7 +27,7 @@ so they need the user's go-ahead).
 
 ## Never touch
 
-`apps/*/.next/`, `apps/*/dist/` · lockfiles (edit `package.json`, run
+`apps/*/.next/`, `apps/*/dist/`, `packages/*/dist/` · lockfiles (edit `package.json`, run
 `npm install`) · applied Drizzle migrations · `.agents/skills/` · CI config
 (none exists yet).
 
@@ -33,13 +37,16 @@ Rules an agent can't infer from the file it's editing.
 
 - Every query filters by `organizationId`; knowledge-base/RAG queries also
   filter by `productId` — the multi-tenant isolation boundary.
-- DB access stays inside `packages/db`. Third-party APIs (Deepgram, Gemini,
+- New code: DB access stays inside `packages/db`. Third-party APIs (Deepgram, Gemini,
   CRW) stay behind their package's thin client (`@smartekai/ai`,
   `@smartekai/crw`) — apps never call a provider SDK directly.
 - Types are generated from `packages/db`'s Drizzle schema. Never hand-write a
   row type.
 - Auth is Better Auth (`@smartekai/auth`) against Neon Postgres — not Neon's
-  own Auth product. One shared instance (org plugin) across both apps.
+  own Auth product. Only `cars-4by4-builder` uses `@smartekai/auth`/`db` today;
+  `legal-os` still has its own copies in `src/lib/` and `src/db/` (pending its
+  paused migration) and `medical-os` has no auth yet. `@smartekai/billing` is
+  not imported by any app yet.
 - Parameterized queries only — Drizzle handles this; never drop to raw
   string-interpolated SQL.
 - Branch naming: `feat/{scope}`, `fix/{scope}`, `chore/{scope}`,

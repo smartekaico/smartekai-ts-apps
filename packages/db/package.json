@@ -17,8 +17,9 @@
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
     "db:push:cars": "drizzle-kit push --config=drizzle.cars.config.ts",
-    "lint": "npx @biomejs/biome lint --write ./src",
-    "type-check": "tsc --noEmit"
+    "lint": "npx @biomejs/biome lint ./src",
+    "type-check": "tsc --noEmit",
+    "lint:fix": "npx @biomejs/biome lint --write ./src"
   },
   "dependencies": {
     "@neondatabase/serverless": "^1.2.0",

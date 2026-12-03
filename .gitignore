@@ -39,3 +39,6 @@ next-env.d.ts
 # playwright mcp
 .playwright-mcp/
 .neon
+
+# package build output (rebuilt by turbo ^build)
+dist/

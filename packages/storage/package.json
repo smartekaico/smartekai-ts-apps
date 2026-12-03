@@ -9,8 +9,9 @@
   "scripts": {
     "build": "tsc",
     "watch": "tsc -w",
-    "lint": "npx @biomejs/biome lint --write ./src",
-    "type-check": "tsc --noEmit"
+    "lint": "npx @biomejs/biome lint ./src",
+    "type-check": "tsc --noEmit",
+    "lint:fix": "npx @biomejs/biome lint --write ./src"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1151.0",

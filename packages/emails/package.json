@@ -5,7 +5,8 @@
   "types": "src/index.ts",
   "scripts": {
     "build": "tsc",
-    "watch": "tsc -w"
+    "watch": "tsc -w",
+    "type-check": "tsc --noEmit"
   },
   "dependencies": {
     "@react-email/components": "^1.0.12",
