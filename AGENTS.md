@@ -89,9 +89,6 @@ Beyond the skill's defaults:
   that app's current work state, other `plans/`/`specs/` files are
   point-in-time design docs and implementation plans kept for history, and
   `sops/` holds standing reference material (e.g. platform docs a user pastes
-  in) relevant to that app. The `superpowers` skills default to
-  `docs/superpowers/...` — redirect them to `.agents/<app>/specs/`/
-  `.agents/<app>/plans/` explicitly at invocation time (their own documented
-  override mechanism; not automatic).
+  in) relevant to that app.
 - **Logs** (`.agents/logs/*.md`): one file per notable decision, root cause,
   or troubleshooting session.
