@@ -33,8 +33,15 @@
       "outputs": [
         ".next/**",
         "!.next/cache/**",
+        "!.next/dev/**",
         ".output/**",
         "dist/**"
+      ],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        ".env*",
+        ".dev.vars",
+        "$TURBO_ROOT$/.env*"
       ]
     },
     "dev": {
@@ -65,8 +72,15 @@
         "COMING_SOON"
       ]
     },
+    "transit": {
+      "dependsOn": [
+        "^transit"
+      ]
+    },
     "lint": {
-      "outputs": []
+      "dependsOn": [
+        "transit"
+      ]
     },
     "lint:fix": {
       "cache": false
@@ -75,7 +89,9 @@
       "dependsOn": [
         "^build"
       ],
-      "outputs": []
+      "outputs": [
+        "*.tsbuildinfo"
+      ]
     }
   }
 }
