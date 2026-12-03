@@ -49,8 +49,8 @@ Rules an agent can't infer from the file it's editing.
 
 Beyond the skill's defaults:
 
-- Merging a branch into `main` (no remote today — treat it as if there will
-  be one)
+- Merging a branch into `main`, or pushing — `origin` is the **public** GitHub
+  repo `smartekaico/smartekai-ts-apps`, so a push publishes
 - Scope expansion beyond the active plan in `.agents/plans/active.md`
 
 ## This repo
@@ -80,7 +80,7 @@ Beyond the skill's defaults:
   gate, plus a real click-through of the changed flow.
 - **Deployment:** `apps/cars-4by4-builder` goes to Cloudflare Workers (details
   in `apps/cars-4by4-builder/CLAUDE.md`). Everything else (legal-os, medical-os) stays on Dokploy on a self-managed
-  VPS, no remote git configured from this machine: one Dokploy application per
+  VPS: one Dokploy application per
   app, built via `turbo prune <app> --docker` + a per-app `Dockerfile`.
 - **Plans, specs, and SOPs live under `.agents/<app>/`**, not `docs/` — one
   folder per app (`.agents/medical/`, `.agents/legal/`), plus
