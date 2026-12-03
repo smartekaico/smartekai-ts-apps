@@ -87,7 +87,7 @@
     },
     "type-check": {
       "dependsOn": [
-        "^build"
+        "transit"
       ],
       "outputs": [
         "*.tsbuildinfo"

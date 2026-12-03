@@ -9,6 +9,7 @@ const nextConfig = {
     "@smartekai/auth",
     "@smartekai/db",
     "@smartekai/billing",
+    "@smartekai/crw",
     "@smartekai/marketing",
     "@smartekai/ui",
   ],

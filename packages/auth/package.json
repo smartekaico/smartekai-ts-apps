@@ -1,15 +1,11 @@
 {
   "name": "@smartekai/auth",
   "version": "1.0.0",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
   "exports": {
-    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
-    "./factory": { "types": "./dist/factory.d.ts", "default": "./dist/factory.js" }
+    ".": "./src/index.ts",
+    "./factory": "./src/factory.ts"
   },
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc -w",
     "lint": "npx @biomejs/biome lint ./src",
     "lint:fix": "npx @biomejs/biome lint --write ./src",
     "type-check": "tsc --noEmit"

@@ -1,19 +1,11 @@
 {
   "name": "@smartekai/db",
   "version": "1.0.0",
-  "main": "dist/index.js",
-  "types": "dist/index.d.ts",
   "exports": {
-    ".": "./dist/index.js",
-    "./cars": {
-      "types": "./dist/cars/index.d.ts",
-      "default": "./dist/cars/index.js"
-    },
-    "./*": "./dist/*"
+    ".": "./src/index.ts",
+    "./cars": "./src/cars/index.ts"
   },
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc -w",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
     "db:push:cars": "drizzle-kit push --config=drizzle.cars.config.ts",

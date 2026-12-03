@@ -15,8 +15,11 @@ gate:       ./scripts/gate.sh
 lint:fix:   npm run lint:fix   (lint itself only reports; it never rewrites files)
 ```
 
-`type-check` and `build` build the `packages/*` they depend on first, so a fresh
-clone needs no manual build step. `packages/*/dist/` is gitignored build output.
+Shared packages are **JIT**: `packages/*` have no build step — their `exports`
+point at `src/*.ts` and each app's bundler (Vite / Next `transpilePackages`)
+compiles them. A new package export must be a `src` path, and a legal-os import
+of a new package also needs adding to `transpilePackages` in `next.config.js`.
+Scripts run with `tsx`, which reads the same `.ts` sources.
 
 Per-app extras: `apps/legal-os` also has `db:push` / `db:studio` (Drizzle) and
 `security:report` (Trivy scan). `packages/db` has `db:generate` / `db:push`.
@@ -27,7 +30,7 @@ so they need the user's go-ahead).
 
 ## Never touch
 
-`apps/*/.next/`, `apps/*/dist/`, `packages/*/dist/` · lockfiles (edit `package.json`, run
+`apps/*/.next/`, `apps/*/dist/` · lockfiles (edit `package.json`, run
 `npm install`) · applied Drizzle migrations · `.agents/skills/` · CI config
 (none exists yet).
 
@@ -75,7 +78,7 @@ Beyond the skill's defaults:
   (shared landing sections, framework-neutral — plain `<a>` tags, not
   `next/link`), `ui` (shadcn/Radix primitives), `emails` (React Email
   templates), `storage` (S3-compatible Neon Object Storage client), `typescript-config`
-  (shared tsconfig bases: `library`/`react-library` for compiled packages,
+  (shared tsconfig bases: `library`/`react-library` for JIT packages (type-check only),
   `vite` and `nextjs` for apps — every workspace `tsconfig.json` extends one;
   there is no root tsconfig).
 - **Env files:** secrets live in the monorepo-root `.env.local` (gitignored).

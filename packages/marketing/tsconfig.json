@@ -1,8 +1,6 @@
 {
   "extends": "@smartekai/typescript-config/react-library.json",
   "compilerOptions": {
-    "outDir": "./dist",
-    "rootDir": "./src",
     "lib": [
       "ES2022",
       "DOM",
@@ -13,7 +11,6 @@
     "src"
   ],
   "exclude": [
-    "node_modules",
-    "dist"
+    "node_modules"
   ]
 }

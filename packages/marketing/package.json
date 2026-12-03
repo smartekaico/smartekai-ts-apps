@@ -8,8 +8,6 @@
     "./landing": "./src/landing.tsx"
   },
   "scripts": {
-    "build": "tsc",
-    "watch": "tsc -w",
     "type-check": "tsc --noEmit"
   },
   "dependencies": {
