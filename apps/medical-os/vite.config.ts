@@ -19,18 +19,14 @@ export default defineConfig(({ mode }) => {
   return {
     resolve: { tsconfigPaths: true },
     plugins: [nitro(), tanstackStart(), viteReact(), tailwindcss()],
+    // @smartekai/* packages are JIT (exports point at TypeScript source), so
+    // Vite compiles them for both client and SSR — they must not be externalized.
     ssr: {
-      external: ["@smartekai/ui", "@smartekai/ai"],
       // lucide-react is installed at different versions across workspace
       // packages; externalizing it in SSR resolves a single hoisted copy and
       // diverges from the client's importer-relative resolution, causing
       // hydration mismatches on icons. Keep it in the vite graph for both.
       noExternal: ["lucide-react"],
-    },
-    // @smartekai/ui ships CJS dist; browsers can't read named exports from it,
-    // so pre-bundle it into ESM for the client (SSR uses external require above).
-    optimizeDeps: {
-      include: ["@smartekai/ui"],
     },
   };
 });
