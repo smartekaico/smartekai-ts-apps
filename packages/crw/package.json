@@ -14,6 +14,7 @@
     "lint:fix": "npx @biomejs/biome lint --write ./src"
   },
   "devDependencies": {
+    "@smartekai/typescript-config": "*",
     "@types/node": "^22.19.0",
     "typescript": "^5.0.0"
   }

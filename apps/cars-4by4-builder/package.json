@@ -45,6 +45,7 @@
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "^1.64.0",
+    "@smartekai/typescript-config": "*",
     "@tanstack/eslint-config": "^0.4.0",
     "@tanstack/router-cli": "^1.167.43",
     "@types/node": "^22.19.0",

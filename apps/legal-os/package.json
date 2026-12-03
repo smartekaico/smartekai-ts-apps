@@ -70,6 +70,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.15",
+    "@smartekai/typescript-config": "*",
     "@tailwindcss/postcss": "^4",
     "@types/html-to-docx": "^1.8.1",
     "@types/node": "^22.19.0",

@@ -13,6 +13,7 @@
     "react": "^19.3.0"
   },
   "devDependencies": {
+    "@smartekai/typescript-config": "*",
     "@types/react": "19.3.0",
     "typescript": "^5.0.0"
   }

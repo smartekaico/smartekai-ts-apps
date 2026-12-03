@@ -74,7 +74,10 @@ Beyond the skill's defaults:
   SOAP/RAG), `crw` (Firecrawl-compatible search/scrape client), `marketing`
   (shared landing sections, framework-neutral — plain `<a>` tags, not
   `next/link`), `ui` (shadcn/Radix primitives), `emails` (React Email
-  templates), `storage` (S3-compatible Neon Object Storage client).
+  templates), `storage` (S3-compatible Neon Object Storage client), `typescript-config`
+  (shared tsconfig bases: `library`/`react-library` for compiled packages,
+  `vite` and `nextjs` for apps — every workspace `tsconfig.json` extends one;
+  there is no root tsconfig).
 - **Env files:** secrets live in the monorepo-root `.env.local` (gitignored).
   `apps/cars-4by4-builder/.env.local` (also gitignored) holds cars-only
   overrides and wins over the root file — locally it must set
