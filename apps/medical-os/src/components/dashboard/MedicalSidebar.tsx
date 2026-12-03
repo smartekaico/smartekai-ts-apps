@@ -44,7 +44,7 @@ export function MedicalSidebar() {
       {/* Logo */}
       <div className="p-4 border-b border-slate-100">
         <a href="/workspace" className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-rose-600 flex items-center justify-center shadow-lg shadow-rose-200">
+          <div className="w-10 h-10 rounded-xl bg-linear-to-br from-rose-500 to-rose-600 flex items-center justify-center shadow-lg shadow-rose-200">
             <Stethoscope className="h-5 w-5 text-white" />
           </div>
           <div>
@@ -78,7 +78,7 @@ export function MedicalSidebar() {
               className={cn(
                 "flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium text-sm transition-all",
                 active
-                  ? "bg-rose-50 text-rose-600 font-bold shadow-sm"
+                  ? "bg-rose-50 text-rose-600 font-bold shadow-xs"
                   : "text-slate-600 hover:bg-slate-50 hover:text-slate-900",
               )}
             >

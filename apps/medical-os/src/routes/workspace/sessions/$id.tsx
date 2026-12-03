@@ -126,7 +126,7 @@ function SessionPage() {
     return (
       <div className="flex flex-col h-full">
         {/* Header Skeleton */}
-        <div className="flex-shrink-0 p-4 border-b border-slate-200 bg-white">
+        <div className="shrink-0 p-4 border-b border-slate-200 bg-white">
           <div className="flex items-center gap-4">
             <Skeleton className="h-10 w-10 rounded-lg" />
             <div className="flex-1 space-y-2">
@@ -206,7 +206,7 @@ function SessionPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Session Header */}
-      <div className="flex-shrink-0 border-b border-slate-200 bg-white">
+      <div className="shrink-0 border-b border-slate-200 bg-white">
         {/* Top Row: Back Button + Title + Status */}
         <div className="flex items-center gap-4 p-4">
           <Button

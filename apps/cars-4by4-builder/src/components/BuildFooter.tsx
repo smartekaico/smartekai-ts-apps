@@ -22,7 +22,7 @@ export function BuildFooter({
   const credits = useCredits(showRenderCost);
 
   return (
-    <div className="sticky bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur">
+    <div className="sticky bottom-0 z-40 border-t border-border bg-background/95 backdrop-blur-sm">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
         <div className="flex flex-col gap-0.5">
           <p className="text-sm">

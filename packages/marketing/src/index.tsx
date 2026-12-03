@@ -292,7 +292,7 @@ function CardGrid({
             "rounded-[2rem] border p-8",
             dark
               ? "border-white/10 bg-white/[0.03]"
-              : "border-slate-100 bg-white shadow-sm",
+              : "border-slate-100 bg-white shadow-xs",
           )}
         >
           <div
@@ -418,7 +418,7 @@ export function MarketingHero({
         <h1 className="text-5xl font-black tracking-tight text-slate-950 sm:text-7xl">
           {title}
           {highlight ? (
-            <span className="block bg-gradient-to-r from-indigo-600 to-emerald-500 bg-clip-text text-transparent">
+            <span className="block bg-linear-to-r from-indigo-600 to-emerald-500 bg-clip-text text-transparent">
               {highlight}
             </span>
           ) : null}
@@ -522,7 +522,7 @@ export function ProductShowcase({
             </Button>
           </div>
           <div className="relative">
-            <div className="absolute -inset-6 rounded-[3rem] bg-gradient-to-br from-indigo-500/20 to-emerald-500/20 blur-3xl" />
+            <div className="absolute -inset-6 rounded-[3rem] bg-linear-to-br from-indigo-500/20 to-emerald-500/20 blur-3xl" />
             <div className="relative overflow-hidden rounded-[2.5rem] border border-white/10 bg-slate-950 p-4 shadow-2xl">
               <div className="rounded-[2rem] border border-white/10 bg-slate-900 p-6">
                 <div className="mb-6 flex items-center gap-2 border-b border-white/10 pb-4">

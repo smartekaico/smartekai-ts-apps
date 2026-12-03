@@ -21,6 +21,11 @@ compiles them. A new package export must be a `src` path, and a legal-os import
 of a new package also needs adding to `transpilePackages` in `next.config.js`.
 Scripts run with `tsx`, which reads the same `.ts` sources.
 
+Styling is Tailwind v4 (CSS-first: theme lives in each app's `src/styles.css`,
+no `tailwind.config.js`; Vite apps use `@tailwindcss/vite`). Shared packages sit
+outside the app, so each app's `styles.css` lists them with `@source` — an app
+that starts using another styled package (`ui`, `marketing`) needs a line there.
+
 Per-app extras: `apps/legal-os` also has `db:push` / `db:studio` (Drizzle) and
 `security:report` (Trivy scan). `packages/db` has `db:generate` / `db:push`.
 `apps/cars-4by4-builder` has `db:seed`, `parts:links` / `links:check`

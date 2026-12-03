@@ -1,6 +1,7 @@
 import { defineConfig, loadEnv } from "vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 import { nitro } from "nitro/vite";
 
 // SOURCE-OF-TRUTH: env loading for the server process — Next.js auto-loaded
@@ -17,7 +18,7 @@ export default defineConfig(({ mode }) => {
 
   return {
     resolve: { tsconfigPaths: true },
-    plugins: [nitro(), tanstackStart(), viteReact()],
+    plugins: [nitro(), tanstackStart(), viteReact(), tailwindcss()],
     ssr: {
       external: ["@smartekai/ui", "@smartekai/ai"],
       // lucide-react is installed at different versions across workspace

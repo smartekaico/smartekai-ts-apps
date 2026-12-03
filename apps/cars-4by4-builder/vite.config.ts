@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
 import viteReact from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
 
 // SOURCE-OF-TRUTH: runs on Cloudflare Workers (Spec 4). Server env comes from
 // wrangler `vars` + secrets in production and from this app's `.dev.vars`
@@ -56,6 +57,7 @@ export default defineConfig({
     cloudflare({ configPath: process.env.CARS_WRANGLER_CONFIG, viteEnvironment: { name: "ssr" } }),
     tanstackStart(),
     viteReact(),
+    tailwindcss(),
   ],
   environments: {
     ssr: {

@@ -41,7 +41,7 @@ export function Panel({
         ref={ref}
         tabIndex={-1}
         className={cn(
-          "w-full max-w-lg rounded-t-2xl bg-card p-5 shadow-xl outline-none sm:rounded-2xl",
+          "w-full max-w-lg rounded-t-2xl bg-card p-5 shadow-xl outline-hidden sm:rounded-2xl",
           className,
         )}
         onClick={(e) => e.stopPropagation()}

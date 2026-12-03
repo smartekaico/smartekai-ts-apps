@@ -153,7 +153,7 @@ export function MedicalDashboard() {
                 Recent Sessions
               </h2>
               <div className="relative w-full sm:w-72">
-                <Search className="absolute start-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <Search className="absolute inset-s-3 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
                 <Input
                   placeholder="Search sessions..."
                   value={searchQuery}
@@ -233,12 +233,12 @@ export function MedicalDashboard() {
         </Card>
 
         {/* FAB - Floating Action Button */}
-        <div className="fixed bottom-6 end-6 z-50">
+        <div className="fixed bottom-6 inset-e-6 z-50">
           <div className="relative">
             {/* FAB Menu */}
             <div
               className={cn(
-                "absolute bottom-16 end-0 mb-2 flex flex-col gap-2 transition-all duration-300 origin-bottom-right",
+                "absolute bottom-16 inset-e-0 mb-2 flex flex-col gap-2 transition-all duration-300 origin-bottom-right",
                 isFabOpen
                   ? "opacity-100 translate-y-0 scale-100"
                   : "opacity-0 translate-y-4 scale-95 pointer-events-none"

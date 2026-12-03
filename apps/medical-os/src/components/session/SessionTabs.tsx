@@ -61,7 +61,7 @@ export function SessionTabs({ activeTab, onTabChange, content }: SessionTabsProp
                 onClick={() => onTabChange(tab.id)}
                 variant={isActive ? "default" : "outline"}
                 className={cn(
-                  "rounded-xl gap-2 font-bold text-xs uppercase tracking-wider h-10 px-5 transition-all shadow-sm shrink-0 whitespace-nowrap",
+                  "rounded-xl gap-2 font-bold text-xs uppercase tracking-wider h-10 px-5 transition-all shadow-xs shrink-0 whitespace-nowrap",
                   isActive ? tab.activeClass : tab.inactiveClass
                 )}
               >

@@ -260,7 +260,7 @@ export function SoapNoteEditor({
   return (
     <div className={cn("flex flex-col h-full bg-slate-50", className)}>
       {/* Voice Recording Section */}
-      <div className="flex-shrink-0 p-4 bg-white border-b border-slate-200">
+      <div className="shrink-0 p-4 bg-white border-b border-slate-200">
         <div className="flex items-center gap-2 mb-3">
           <Mic className="h-4 w-4 text-rose-500" />
           <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">
@@ -629,7 +629,7 @@ export function SoapNoteEditor({
       </div>
 
       {/* Footer Actions */}
-      <div className="flex-shrink-0 p-4 bg-white border-t border-slate-200">
+      <div className="shrink-0 p-4 bg-white border-t border-slate-200">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2">
             {lastSaved && (

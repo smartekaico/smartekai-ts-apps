@@ -250,7 +250,7 @@ export function ChatWorkspace({
   return (
     <div className={cn("flex flex-col h-full bg-white", className)}>
       {/* Quick Actions Bar */}
-      <div className="flex-shrink-0 border-b border-slate-100 p-3 bg-slate-50/50">
+      <div className="shrink-0 border-b border-slate-100 p-3 bg-slate-50/50">
         <div className="flex items-center gap-2 mb-3">
           <span className="text-[10px] font-black uppercase tracking-widest text-slate-400">
             Quick Actions
@@ -292,7 +292,7 @@ export function ChatWorkspace({
               {/* Avatar */}
               <div
                 className={cn(
-                  "flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center",
+                  "shrink-0 w-8 h-8 rounded-full flex items-center justify-center",
                   message.role === "user"
                     ? "bg-rose-100 text-rose-600"
                     : message.isError
@@ -370,7 +370,7 @@ export function ChatWorkspace({
       </ScrollArea>
 
       {/* Input Area */}
-      <div className="flex-shrink-0 border-t border-slate-200 p-4 bg-white">
+      <div className="shrink-0 border-t border-slate-200 p-4 bg-white">
         <div className="flex items-end gap-2">
           <div className="flex-1 relative">
             <Input
@@ -385,7 +385,7 @@ export function ChatWorkspace({
             {input && (
               <button
                 onClick={() => setInput("")}
-                className="absolute end-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                className="absolute inset-e-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
               >
                 <RefreshCw className="h-4 w-4" />
               </button>
