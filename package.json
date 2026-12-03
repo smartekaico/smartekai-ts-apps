@@ -20,6 +20,7 @@
     "lint:fix": "turbo run lint:fix"
   },
   "devDependencies": {
+    "@turbo/gen": "^2.11.13",
     "turbo": "^2.11.8"
   }
 }

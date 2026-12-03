@@ -1,0 +1,15 @@
+import type { MarketingSiteConfig } from "@smartekai/marketing/landing";
+
+// The landing page is this config rendered by @smartekai/marketing — edit the
+// copy here; no JSX needed.
+export const site: MarketingSiteConfig = {
+  logoText: "SmarTekAI {{{ title }}}",
+  cta: { label: "Open {{{ title }}}", href: "/app" },
+  hero: {
+    title: "{{{ title }}}",
+    highlight: "built on the shared core.",
+    description: "Describe what {{{ title }}} does for its users in one or two sentences.",
+    primaryCta: { label: "Open {{{ title }}}", href: "/app" },
+  },
+  showcase: false,
+};

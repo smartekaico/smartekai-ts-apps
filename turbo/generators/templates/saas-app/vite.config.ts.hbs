@@ -1,0 +1,27 @@
+import { defineConfig, loadEnv } from "vite";
+import { tanstackStart } from "@tanstack/react-start/plugin/vite";
+import viteReact from "@vitejs/plugin-react";
+import tailwindcss from "@tailwindcss/vite";
+import { nitro } from "nitro/vite";
+
+export default defineConfig(({ mode }) => {
+  // Vite doesn't put .env files into process.env for server code; shared
+  // packages read process.env at call time, so load them without clobbering
+  // vars already set by the shell or Dokploy.
+  const env = loadEnv(mode, process.cwd(), "");
+  for (const [key, value] of Object.entries(env)) {
+    if (process.env[key] === undefined) process.env[key] = value;
+  }
+
+  return {
+    resolve: { tsconfigPaths: true },
+    plugins: [nitro(), tanstackStart(), viteReact(), tailwindcss()],
+    // @smartekai/* packages are JIT (exports point at TypeScript source), so
+    // Vite compiles them for client and SSR — never list them in ssr.external.
+    ssr: {
+      // keep one lucide-react copy in the Vite graph for SSR and client,
+      // or icons hydrate with mismatches
+      noExternal: ["lucide-react"],
+    },
+  };
+});

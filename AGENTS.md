@@ -33,6 +33,17 @@ Per-app extras: `apps/legal-os` also has `db:push` / `db:studio` (Drizzle) and
 and `gallery:render` (both spend Gemini credits and write production storage,
 so they need the user's go-ahead).
 
+## New app
+
+`npx turbo gen saas-app` (or `npx turbo gen saas-app --args <name> "<Title>" <port>`)
+creates `apps/<name>`: TanStack Start + Nitro, the shared `ui`/`marketing`/
+`typescript-config` packages, Tailwind v4 with `@source` lines, a landing page
+driven by `src/site.ts`, a placeholder `/app` route, and a Dokploy `Dockerfile`.
+It also adds a root `dev:<name>` script, installs, and generates the route tree.
+Template: `turbo/generators/templates/saas-app/` (files end in `.hbs`; the
+generator strips it). Auth is not in the template yet — it needs a per-app
+database schema (see how `cars-4by4-builder` wires `@smartekai/auth/factory`).
+
 ## Never touch
 
 `apps/*/.next/`, `apps/*/dist/` · lockfiles (edit `package.json`, run
